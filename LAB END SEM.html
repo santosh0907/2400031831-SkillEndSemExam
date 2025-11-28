@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Reusable Form Handling - HTML Version</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    form { margin-bottom: 30px; padding: 15px; border: 1px solid #ccc; width: 300px; }
+    input, button { display: block; margin-top: 10px; width: 100%; padding: 8px; }
+    h2 { margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+
+  <!-- -------------------------- -->
+  <!-- Student Login Form -->
+  <!-- -------------------------- -->
+  <form id="loginForm">
+    <h2>Student Login</h2>
+    <input type="email" name="email" placeholder="Email" />
+    <input type="password" name="password" placeholder="Password" />
+    <button type="submit">Login</button>
+  </form>
+
+  <!-- -------------------------- -->
+  <!-- Student Registration Form -->
+  <!-- -------------------------- -->
+  <form id="registerForm">
+    <h2>Student Registration</h2>
+    <input type="text" name="name" placeholder="Full Name" />
+    <input type="email" name="email" placeholder="Email" />
+    <input type="password" name="password" placeholder="Password" />
+    <button type="submit">Register</button>
+  </form>
+
+  <script>
+    // ----------------------------------------------------
+    // Reusable Form Handler (Equivalent to useForm Hook)
+    // ----------------------------------------------------
+    function useForm(formId, onSubmit) {
+      const form = document.getElementById(formId);
+      const values = {};
+
+      // Handle input change
+      form.addEventListener("input", (e) => {
+        values[e.target.name] = e.target.value;
+        console.log("Input Changed:", e.target.name, e.target.value);
+      });
+
+      // Handle submit
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        console.log("Form Submitted:", values);
+        onSubmit(values);
+      });
+    }
+
+    // --------------------------
+    // Login Form Logic
+    // --------------------------
+    useForm("loginForm", function (data) {
+      console.log("Login Data:", data);
+    });
+
+    // --------------------------
+    // Registration Form Logic
+    // --------------------------
+    useForm("registerForm", function (data) {
+      console.log("Registration Data:", data);
+    });
+  </script>
+</body>
+</html>
